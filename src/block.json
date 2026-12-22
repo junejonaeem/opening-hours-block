@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "inside-tech/opening-hours",
+	"version": "1.0.0",
+	"title": "Opening Hours",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "Weekly opening hours with a live open or closed status.",
+	"keywords": [ "hours", "business", "schedule" ],
+	"textdomain": "opening-hours-block",
+	"attributes": {
+		"hours": {
+			"type": "object",
+			"default": {
+				"monday": { "open": "09:00", "close": "17:00" },
+				"tuesday": { "open": "09:00", "close": "17:00" },
+				"wednesday": { "open": "09:00", "close": "17:00" },
+				"thursday": { "open": "09:00", "close": "17:00" },
+				"friday": { "open": "09:00", "close": "17:00" },
+				"saturday": { "closed": true },
+				"sunday": { "closed": true }
+			}
+		},
+		"showStatus": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": { "background": true, "text": true },
+		"spacing": { "margin": true, "padding": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}
